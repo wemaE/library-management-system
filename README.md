@@ -99,6 +99,7 @@ erDiagram
         string id PK
         string email UK
         string name
+        string password
         enum role "PATRON | LIBRARIAN"
         datetime createdAt
         datetime updatedAt
@@ -107,6 +108,7 @@ erDiagram
     GENRE {
         string id PK
         string name UK
+        string slug UK
         string description
         datetime createdAt
         datetime updatedAt
@@ -117,8 +119,11 @@ erDiagram
         string title
         string isbn UK
         string author
+        string description
         string summary
         int publishedYear
+        string coverImage
+        int totalCopies
         int availableCopies
         string genreId FK
         datetime createdAt
@@ -137,9 +142,9 @@ erDiagram
 ```
 
 - **`Role`**: Enum with `PATRON` and `LIBRARIAN`.
-- **`User`**: Tracks patron and staff credentials with unique email.
-- **`Genre`**: Canonical classification taxonomy.
-- **`Book`**: Catalog items with ISBN-13 uniqueness and indexed `genreId` and `title`.
+- **`User`**: Tracks patron and staff accounts with unique email and password hash.
+- **`Genre`**: Canonical classification taxonomy with unique name and slug.
+- **`Book`**: Catalog items with ISBN-13 uniqueness, description, cover image, total and available copies, and indexed `genreId` and `title`.
 - **`Review` (Stretch Goal)**: Patron feedback and rating (1–5) with composite uniqueness `[bookId, userId]` ensuring one review per user per book.
 
 ---

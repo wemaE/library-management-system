@@ -30,4 +30,11 @@ describe('Seed Data & Catalog Verification', () => {
     expect(seedFileContent).toContain('prisma.user.upsert');
     expect(seedFileContent).toContain('prisma.review.upsert');
   });
+
+  it('should populate required schema fields including slug, password, description, and totalCopies', () => {
+    expect(seedFileContent).toContain('slug:');
+    expect(seedFileContent).toContain('password:');
+    expect(seedFileContent).toContain('description:');
+    expect(seedFileContent).toContain('totalCopies:');
+  });
 });
