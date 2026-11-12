@@ -13,6 +13,45 @@ A robust, enterprise-grade backend API for managing a library catalog, users, ge
 
 ---
 
+## Project Structure & Exact File Paths
+
+The backend application and data layer are located inside the `api/` directory:
+
+```text
+library-management-system/
+├── api/
+│   ├── .env.example                  # Environment template with safe DATABASE_URL placeholder
+│   ├── prisma/
+│   │   ├── migrations/               # Committed PostgreSQL migrations
+│   │   │   └── 20261112000000_init/
+│   │   │       └── migration.sql     # Initial DDL migration
+│   │   ├── schema.prisma             # Canonical Prisma schema (User, Role, Genre, Book, Review)
+│   │   └── seed.ts                   # Idempotent database seed script
+│   ├── src/
+│   │   ├── prisma/
+│   │   │   ├── prisma.module.ts      # Global NestJS module exporting PrismaService
+│   │   │   ├── prisma.service.ts     # PrismaClient lifecycle service (connect/disconnect)
+│   │   │   └── prisma.service.spec.ts# Unit tests for PrismaService
+│   │   ├── app.module.ts             # Root application module
+│   │   └── main.ts                   # Application bootstrap entry point
+│   ├── test/
+│   │   └── seed-data.spec.ts         # Automated verification tests for seed data
+│   ├── package.json
+│   └── tsconfig.json
+└── README.md                         # Architecture, schema decisions, and setup instructions
+```
+
+### Key Requirement File Locations
+| Requirement | Repository Path |
+| :--- | :--- |
+| **Prisma Schema** | [`api/prisma/schema.prisma`](api/prisma/schema.prisma) |
+| **Seed Script** | [`api/prisma/seed.ts`](api/prisma/seed.ts) |
+| **Prisma Service** | [`api/src/prisma/prisma.service.ts`](api/src/prisma/prisma.service.ts) |
+| **Environment Example** | [`api/.env.example`](api/.env.example) |
+| **Documentation & Decisions** | [`README.md`](README.md) |
+
+---
+
 ## Schema Decisions
 
 ### Normalized Foreign Key vs. Embedded Genre Information
