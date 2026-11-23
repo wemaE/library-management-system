@@ -20,24 +20,24 @@ The backend application and data layer are located inside the `api/` directory:
 ```text
 library-management-system/
 ├── api/
-│   ├── .env.example                  # Environment template with safe DATABASE_URL placeholder
+│   ├── .env.example                  # Environment template with safe DATABASE_URL and JWT placeholders
 │   ├── prisma/
 │   │   ├── migrations/               # Committed PostgreSQL migrations
-│   │   │   └── 20261112000000_init/
-│   │   │       └── migration.sql     # Initial DDL migration
 │   │   ├── schema.prisma             # Canonical Prisma schema (User, Role, Genre, Book, Review)
 │   │   └── seed.ts                   # Idempotent database seed script
 │   ├── src/
-│   │   ├── prisma/
-│   │   │   ├── prisma.module.ts      # Global NestJS module exporting PrismaService
-│   │   │   ├── prisma.service.ts     # PrismaClient lifecycle service (connect/disconnect)
-│   │   │   └── prisma.service.spec.ts# Unit tests for PrismaService
+│   │   ├── auth/                     # JWT authentication, guards, and RBAC roles decorators
+│   │   ├── books/                    # Books controller, service, DTOs (filtering, search, pagination)
+│   │   ├── genres/                   # Genres controller, service, DTOs
+│   │   ├── prisma/                   # Global NestJS module exporting PrismaService
+│   │   ├── users/                    # User profile service and controller
 │   │   ├── app.module.ts             # Root application module
-│   │   └── main.ts                   # Application bootstrap entry point
-│   ├── test/
-│   │   └── seed-data.spec.ts         # Automated verification tests for seed data
+│   │   └── main.ts                   # Application bootstrap entry point with CORS & ValidationPipe
+│   ├── test/                         # Automated integration and seed verification tests
 │   ├── package.json
 │   └── tsconfig.json
+├── docs/
+│   └── postman_collection.json       # Comprehensive Postman collection covering all endpoints
 └── README.md                         # Architecture, schema decisions, and setup instructions
 ```
 
@@ -48,6 +48,10 @@ library-management-system/
 | **Seed Script** | [`api/prisma/seed.ts`](api/prisma/seed.ts) |
 | **Prisma Service** | [`api/src/prisma/prisma.service.ts`](api/src/prisma/prisma.service.ts) |
 | **Environment Example** | [`api/.env.example`](api/.env.example) |
+| **Auth Module & Guards** | [`api/src/auth/`](api/src/auth/) |
+| **Genres Module** | [`api/src/genres/`](api/src/genres/) |
+| **Books Module** | [`api/src/books/`](api/src/books/) |
+| **Postman Collection** | [`docs/postman_collection.json`](docs/postman_collection.json) |
 | **Documentation & Decisions** | [`README.md`](README.md) |
 
 ---
@@ -200,3 +204,41 @@ npm run start:prod
 # Or start in watch/development mode
 npm run start:dev
 ```
+
+---
+
+## API Endpoints Reference
+
+### Authentication (`/auth`)
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/auth/register` | Public | Registers a new patron (`Role.PATRON`). Passwords hashed with bcrypt. |
+| `POST` | `/auth/login` | Public | Authenticates credentials and returns a signed JWT access token. |
+
+### Users (`/users`)
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/users/profile` | Authenticated | Returns profile of authenticated user. |
+
+### Genres (`/genres`)
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/genres` | Public | Returns all genres ordered by name. |
+| `GET` | `/genres/:id` | Public | Returns a specific genre by ID. |
+| `POST` | `/genres` | Public | Creates a new genre with unique name and slug. |
+| `PATCH` | `/genres/:id` | Public | Updates genre attributes. |
+| `DELETE` | `/genres/:id` | Public | Deletes a genre (prevented if books are associated). |
+
+### Books (`/books`)
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/books` | Public | Returns paginated books. Supports `genreId`, `search`, `page`, and `limit` query parameters. |
+| `GET` | `/books/:id` | Public | Returns a book with genre and reviews. |
+| `POST` | `/books` | `LIBRARIAN` | Creates a new book. Protected by `JwtAuthGuard` and `RolesGuard`. |
+| `PATCH` | `/books/:id` | `LIBRARIAN` | Updates a book. Protected by `JwtAuthGuard` and `RolesGuard`. |
+| `DELETE` | `/books/:id` | `LIBRARIAN` | Deletes a book. Protected by `JwtAuthGuard` and `RolesGuard`. |
+
+---
+
+## Postman Collection
+A complete and runnable Postman collection is available at [`docs/postman_collection.json`](docs/postman_collection.json). It includes requests for all endpoints, query parameters, authentication headers, and automatic JWT token capturing.
