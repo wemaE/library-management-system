@@ -78,4 +78,3 @@ describe('AuthController', () => {
     expect(service.login).toHaveBeenCalledWith(dto);
   });
 });
-

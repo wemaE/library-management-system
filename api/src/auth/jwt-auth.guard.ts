@@ -5,9 +5,11 @@ import { AuthGuard } from '@nestjs/passport';
 export class JwtAuthGuard extends AuthGuard('jwt') {
   handleRequest(err: any, user: any, info: any) {
     if (err || !user) {
-      throw err || new UnauthorizedException('Authentication token missing or invalid');
+      throw (
+        err ||
+        new UnauthorizedException('Authentication token missing or invalid')
+      );
     }
     return user;
   }
 }
-

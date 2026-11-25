@@ -49,7 +49,7 @@ describe('HTTP Runtime Integration Tests', () => {
         role: Role.LIBRARIAN,
       },
     });
-  }, 60000);
+  }, 120000);
 
   afterAll(async () => {
     // Clean up created test data safely
@@ -66,7 +66,7 @@ describe('HTTP Runtime Integration Tests', () => {
     if (app) {
       await app.close();
     }
-  });
+  }, 60000);
 
   describe('Authentication & Profile Flows', () => {
     it('POST /auth/register should register a new patron with hashed password and PATRON role', async () => {

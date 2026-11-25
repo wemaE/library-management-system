@@ -12,4 +12,3 @@ export class UsersController {
     return this.usersService.getProfile(req.user.id);
   }
 }
-

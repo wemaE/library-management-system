@@ -6,12 +6,15 @@ describe('Seed Data & Catalog Verification', () => {
   const seedFileContent = readFileSync(seedFilePath, 'utf-8');
 
   it('should include at least 4 genres', () => {
-    const genreMatches = seedFileContent.match(/name:\s*['"]([^'"]+)['"]/g) || [];
+    const genreMatches =
+      seedFileContent.match(/name:\s*['"]([^'"]+)['"]/g) || [];
     expect(genreMatches.length).toBeGreaterThanOrEqual(4);
   });
 
   it('should include at least 15 books with valid ISBN-13 format', () => {
-    const isbnMatches = [...seedFileContent.matchAll(/isbn:\s*['"](\d{13})['"]/g)];
+    const isbnMatches = [
+      ...seedFileContent.matchAll(/isbn:\s*['"](\d{13})['"]/g),
+    ];
     expect(isbnMatches.length).toBeGreaterThanOrEqual(15);
 
     // Verify all ISBN-13s are unique
@@ -21,7 +24,9 @@ describe('Seed Data & Catalog Verification', () => {
   });
 
   it('should enforce rating bounds between 1 and 5 in seed logic', () => {
-    expect(seedFileContent).toContain('reviewData.rating < 1 || reviewData.rating > 5');
+    expect(seedFileContent).toContain(
+      'reviewData.rating < 1 || reviewData.rating > 5',
+    );
   });
 
   it('should use idempotent upserts for Genre, Book, User, and Review', () => {

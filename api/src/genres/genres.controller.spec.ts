@@ -69,4 +69,3 @@ describe('GenresController', () => {
     expect(service.remove).toHaveBeenCalledWith('genre-uuid-1');
   });
 });
-

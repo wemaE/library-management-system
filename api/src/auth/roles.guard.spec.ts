@@ -30,14 +30,18 @@ describe('RolesGuard', () => {
   });
 
   it('should throw ForbiddenException if user has no role or is missing', () => {
-    jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue([Role.LIBRARIAN]);
+    jest
+      .spyOn(reflector, 'getAllAndOverride')
+      .mockReturnValue([Role.LIBRARIAN]);
     const context = createMockExecutionContext(null);
 
     expect(() => guard.canActivate(context)).toThrow(ForbiddenException);
   });
 
   it('should throw ForbiddenException if user has PATRON role on LIBRARIAN route', () => {
-    jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue([Role.LIBRARIAN]);
+    jest
+      .spyOn(reflector, 'getAllAndOverride')
+      .mockReturnValue([Role.LIBRARIAN]);
     const context = createMockExecutionContext({
       id: 'user-1',
       role: Role.PATRON,
@@ -47,7 +51,9 @@ describe('RolesGuard', () => {
   });
 
   it('should allow access if user has LIBRARIAN role', () => {
-    jest.spyOn(reflector, 'getAllAndOverride').mockReturnValue([Role.LIBRARIAN]);
+    jest
+      .spyOn(reflector, 'getAllAndOverride')
+      .mockReturnValue([Role.LIBRARIAN]);
     const context = createMockExecutionContext({
       id: 'user-1',
       role: Role.LIBRARIAN,
@@ -56,4 +62,3 @@ describe('RolesGuard', () => {
     expect(guard.canActivate(context)).toBe(true);
   });
 });
-

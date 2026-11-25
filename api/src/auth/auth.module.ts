@@ -10,7 +10,8 @@ import { RolesGuard } from './roles.guard';
   imports: [
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'default_jwt_secret_for_dev_change_in_prod',
+      secret:
+        process.env.JWT_SECRET || 'default_jwt_secret_for_dev_change_in_prod',
       signOptions: {
         expiresIn: process.env.JWT_EXPIRES_IN || '1d',
       },
@@ -21,4 +22,3 @@ import { RolesGuard } from './roles.guard';
   exports: [AuthService, JwtModule, PassportModule, JwtStrategy, RolesGuard],
 })
 export class AuthModule {}
-

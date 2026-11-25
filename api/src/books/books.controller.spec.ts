@@ -17,11 +17,15 @@ describe('BooksController', () => {
   };
 
   const mockBooksService = {
-    findAll: jest.fn().mockResolvedValue({ data: [mockBook], meta: { total: 1 } }),
+    findAll: jest
+      .fn()
+      .mockResolvedValue({ data: [mockBook], meta: { total: 1 } }),
     findOne: jest.fn().mockResolvedValue(mockBook),
     create: jest.fn().mockResolvedValue(mockBook),
     update: jest.fn().mockResolvedValue(mockBook),
-    remove: jest.fn().mockResolvedValue({ message: 'Deleted', id: 'book-uuid-1' }),
+    remove: jest
+      .fn()
+      .mockResolvedValue({ message: 'Deleted', id: 'book-uuid-1' }),
   };
 
   beforeEach(async () => {
@@ -81,4 +85,3 @@ describe('BooksController', () => {
     expect(service.remove).toHaveBeenCalledWith('book-uuid-1');
   });
 });
-

@@ -69,9 +69,9 @@ describe('GenresService', () => {
     it('should throw ConflictException if genre name or slug exists', async () => {
       mockPrismaService.genre.findFirst.mockResolvedValue(mockGenre);
 
-      await expect(
-        service.create({ name: 'Classics' }),
-      ).rejects.toThrow(ConflictException);
+      await expect(service.create({ name: 'Classics' })).rejects.toThrow(
+        ConflictException,
+      );
     });
   });
 
@@ -127,4 +127,3 @@ describe('GenresService', () => {
     });
   });
 });
-
