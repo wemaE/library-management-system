@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import './SpaceBookingPage.css';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export default function SpaceBookingPage() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [spaces, setSpaces] = useState([]);
   const [spaceId, setSpaceId] = useState('');
   const [date, setDate] = useState('');
@@ -65,6 +68,11 @@ export default function SpaceBookingPage() {
     }
 
     const token = localStorage.getItem('token');
+    if (!token) {
+      navigate('/login', { replace: true, state: { from: location } });
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -81,6 +89,12 @@ export default function SpaceBookingPage() {
           endTime,
         }),
       });
+
+      if (res.status === 401) {
+        localStorage.removeItem('token');
+        navigate('/login', { replace: true, state: { from: location } });
+        return;
+      }
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
