@@ -449,6 +449,26 @@ export async function main() {
     );
   }
 
+  // 5. Seed Study Spaces (Upsert by unique name)
+  const studySpaces = [
+    { name: 'Quiet Study Room A', capacity: 4, location: '2nd Floor East' },
+    { name: 'Collaborative Pod B', capacity: 6, location: '1st Floor Commons' },
+    { name: 'Media Lab C', capacity: 8, location: '3rd Floor North' },
+    { name: 'Reading Lounge D', capacity: 12, location: 'Ground Floor West' },
+  ];
+
+  for (const spaceData of studySpaces) {
+    const space = await prisma.space.upsert({
+      where: { name: spaceData.name },
+      update: {
+        capacity: spaceData.capacity,
+        location: spaceData.location,
+      },
+      create: spaceData,
+    });
+    console.log(`[Space] Upserted: "${space.name}" (Capacity: ${space.capacity})`);
+  }
+
   console.log('--- Database seeding completed successfully ---');
 }
 

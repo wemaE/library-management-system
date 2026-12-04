@@ -17,9 +17,11 @@ model User {
   email     String   @unique
   name      String
   password  String   @default("")
-  role      Role     @default(PATRON)
-  reviews   Review[]
-  createdAt DateTime @default(now())
+  role        Role              @default(PATRON)
+  reviews     Review[]
+  bookings    Booking[]
+  readingList ReadingListItem[]
+  createdAt   DateTime          @default(now())
   updatedAt DateTime @updatedAt
 }
 
@@ -47,7 +49,8 @@ model Book {
   genreId         String
   genre           Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
   reviews         Review[]
-  createdAt       DateTime @default(now())
+  readingList     ReadingListItem[]
+  createdAt       DateTime          @default(now())
   updatedAt       DateTime @updatedAt
 
   @@index([genreId])
@@ -67,5 +70,43 @@ model Review {
 
   @@unique([bookId, userId])
   @@index([bookId])
+  @@index([userId])
+}
+
+model Space {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  capacity  Int
+  location  String?
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Booking {
+  id        String   @id @default(uuid())
+  spaceId   String
+  userId    String
+  date      String
+  startTime String
+  endTime   String
+  space     Space    @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([spaceId])
+  @@index([userId])
+}
+
+model ReadingListItem {
+  id        String   @id @default(uuid())
+  userId    String
+  bookId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, bookId])
   @@index([userId])
 }
