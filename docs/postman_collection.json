@@ -209,6 +209,10 @@
             "method": "POST",
             "header": [
               {
+                "key": "Authorization",
+                "value": "Bearer {{librarianToken}}"
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -222,7 +226,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["genres"]
             },
-            "description": "Creates a new genre with unique name and slug validation."
+            "description": "Creates a new genre with unique name and slug validation. Requires LIBRARIAN role."
           }
         },
         {
@@ -230,6 +234,10 @@
           "request": {
             "method": "PATCH",
             "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{librarianToken}}"
+              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -244,19 +252,25 @@
               "host": ["{{baseUrl}}"],
               "path": ["genres", "{{genreId}}"]
             },
-            "description": "Updates an existing genre's name, slug, or description."
+            "description": "Updates an existing genre's name, slug, or description. Requires LIBRARIAN role."
           }
         },
         {
           "name": "Delete Genre",
           "request": {
             "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{librarianToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/genres/{{genreId}}",
               "host": ["{{baseUrl}}"],
               "path": ["genres", "{{genreId}}"]
             },
-            "description": "Deletes an existing genre. Safeguarded against deleting genres that house catalog books."
+            "description": "Deletes an existing genre. Requires LIBRARIAN role. Safeguarded against deleting genres that house catalog books."
           }
         }
       ]
@@ -281,17 +295,17 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/books?genreId={{genreId}}",
+              "raw": "{{baseUrl}}/books?genreId=1",
               "host": ["{{baseUrl}}"],
               "path": ["books"],
               "query": [
                 {
                   "key": "genreId",
-                  "value": "{{genreId}}"
+                  "value": "1"
                 }
               ]
             },
-            "description": "Filters catalog books by genre UUID."
+            "description": "Filters catalog books by genre ID."
           }
         },
         {
@@ -376,7 +390,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Structure and Interpretation of Computer Programs\",\n  \"author\": \"Harold Abelson, Gerald Jay Sussman\",\n  \"isbn\": \"9780262510875\",\n  \"totalCopies\": 5,\n  \"genreId\": \"f4de719d-4a80-453e-997b-8af6d4d12fb0\",\n  \"description\": \"A legendary computer science textbook introducing fundamental programming concepts using Scheme.\",\n  \"publishedYear\": 1996\n}"
+              "raw": "{\n  \"title\": \"Structure and Interpretation of Computer Programs\",\n  \"author\": \"Harold Abelson, Gerald Jay Sussman\",\n  \"isbn\": \"9780262510875\",\n  \"totalCopies\": 5,\n  \"genreId\": 1,\n  \"description\": \"A legendary computer science textbook introducing fundamental programming concepts using Scheme.\",\n  \"publishedYear\": 1996\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/books",

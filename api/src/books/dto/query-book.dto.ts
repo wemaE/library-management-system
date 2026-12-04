@@ -1,4 +1,4 @@
-import { IsOptional, IsString, IsInt, Min } from 'class-validator';
+import { IsOptional, IsString, IsInt, Min, Max } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class QueryBookDto {
@@ -22,5 +22,6 @@ export class QueryBookDto {
   @Type(() => Number)
   @IsInt()
   @Min(1, { message: 'limit must be a positive integer (minimum 1)' })
-  limit?: number = 10;
+  @Max(100, { message: 'limit must not exceed 100' })
+  limit?: number = 20;
 }

@@ -29,12 +29,16 @@ export class AuthService {
     }
 
     const hashedPassword = await bcrypt.hash(registerDto.password, 10);
+    const normalizedEmail = registerDto.email.toLowerCase().trim();
+    const displayName = (
+      registerDto.name || normalizedEmail.split('@')[0]
+    ).trim();
 
     // Enforce role PATRON for all public self-registrations
     const user = await this.prisma.user.create({
       data: {
-        email: registerDto.email.toLowerCase().trim(),
-        name: registerDto.name.trim(),
+        email: normalizedEmail,
+        name: displayName,
         password: hashedPassword,
         role: Role.PATRON,
       },
@@ -48,7 +52,18 @@ export class AuthService {
       },
     });
 
-    return user;
+    const payload = {
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+    };
+
+    const accessToken = this.jwtService.sign(payload);
+
+    return {
+      ...user,
+      access_token: accessToken,
+    };
   }
 
   async login(loginDto: LoginDto) {

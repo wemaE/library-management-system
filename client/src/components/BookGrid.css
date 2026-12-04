@@ -1,0 +1,56 @@
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.book-grid-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.book-grid-error {
+  margin: 0 0 0.75rem;
+  color: var(--danger);
+}
+
+.retry-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.book-skeleton {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  padding-bottom: 0.9rem;
+}
+
+.book-skeleton-cover {
+  height: 220px;
+  background-color: #e2e8f0;
+  margin-bottom: 0.85rem;
+}
+
+.book-skeleton-line {
+  height: 14px;
+  margin: 0.45rem 0.9rem;
+  border-radius: 4px;
+  background-color: #e2e8f0;
+}
+
+.book-skeleton-line.short {
+  width: 60%;
+}
