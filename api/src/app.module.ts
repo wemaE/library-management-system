@@ -9,6 +9,7 @@ import { UsersModule } from './users/users.module';
 import { SpacesModule } from './spaces/spaces.module';
 import { BookingsModule } from './bookings/bookings.module';
 import { ReadingListModule } from './reading-list/reading-list.module';
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { ReadingListModule } from './reading-list/reading-list.module';
     SpacesModule,
     BookingsModule,
     ReadingListModule,
+    BorrowRequestsModule,
   ],
   controllers: [],
   providers: [],
