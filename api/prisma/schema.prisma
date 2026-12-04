@@ -12,15 +12,29 @@ enum Role {
   LIBRARIAN
 }
 
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  RETURNED
+  OVERDUE
+  REJECTED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
 model User {
   id        String   @id @default(uuid())
   email     String   @unique
   name      String
   password  String   @default("")
   role        Role              @default(PATRON)
-  reviews     Review[]
-  bookings    Booking[]
-  readingList ReadingListItem[]
+  reviews        Review[]
+  bookings       Booking[]
+  borrowRequests BorrowRequest[]
+  readingList    ReadingListItem[]
   createdAt   DateTime          @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -49,6 +63,7 @@ model Book {
   genreId         String
   genre           Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
   reviews         Review[]
+  borrowRequests  BorrowRequest[]
   readingList     ReadingListItem[]
   createdAt       DateTime          @default(now())
   updatedAt       DateTime @updatedAt
@@ -84,19 +99,38 @@ model Space {
 }
 
 model Booking {
-  id        String   @id @default(uuid())
+  id        String        @id @default(uuid())
   spaceId   String
   userId    String
   date      String
   startTime String
   endTime   String
-  space     Space    @relation(fields: [spaceId], references: [id], onDelete: Cascade)
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  status    BookingStatus @default(CONFIRMED)
+  space     Space         @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
 
   @@index([spaceId])
   @@index([userId])
+}
+
+model BorrowRequest {
+  id          String       @id @default(uuid())
+  userId      String
+  bookId      String
+  status      BorrowStatus @default(PENDING)
+  requestedAt DateTime     @default(now())
+  dueDate     DateTime?
+  returnedAt  DateTime?
+  fineAmount  Decimal      @default(0)
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book        Book         @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([bookId])
 }
 
 model ReadingListItem {
