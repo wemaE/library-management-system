@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext.jsx';
 import './BookDetail.css';
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -10,6 +11,10 @@ export default function BookDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [imgError, setImgError] = useState(false);
+  const { readingList, dispatch } = useReadingList();
+  const isInReadingList = book
+    ? readingList.some((item) => item.id === book.id)
+    : false;
 
   useEffect(() => {
     let ignore = false;
@@ -99,6 +104,19 @@ export default function BookDetail() {
             <p className="detail-description">
               {book.description || 'No description available.'}
             </p>
+
+            <button
+              type="button"
+              className={`reading-list-btn ${isInReadingList ? 'remove' : ''}`}
+              onClick={() =>
+                dispatch({
+                  type: isInReadingList ? 'REMOVE_BOOK' : 'ADD_BOOK',
+                  payload: isInReadingList ? book.id : book,
+                })
+              }
+            >
+              {isInReadingList ? 'Remove from Reading List' : 'Add to Reading List'}
+            </button>
           </div>
         </article>
       )}

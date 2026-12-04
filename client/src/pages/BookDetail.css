@@ -90,8 +90,27 @@
 }
 
 .detail-description {
-  margin: 0;
+  margin: 0 0 1.5rem;
   color: var(--text);
+}
+
+.reading-list-btn {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.reading-list-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.reading-list-btn.remove {
+  background-color: var(--danger);
 }
 
 @media (max-width: 640px) {
