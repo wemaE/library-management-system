@@ -1,7 +1,10 @@
 import { Controller, Get, Post, Body, UseGuards, Req } from '@nestjs/common';
+import { Role } from '@prisma/client';
 import { BookingsService } from './bookings.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('bookings')
 @UseGuards(JwtAuthGuard)
@@ -13,8 +16,10 @@ export class BookingsController {
     return this.bookingsService.create(req.user.id, createBookingDto);
   }
 
+  @UseGuards(RolesGuard)
+  @Roles(Role.LIBRARIAN)
   @Get()
-  findMine(@Req() req: any) {
-    return this.bookingsService.findForUser(req.user.id);
+  findAll() {
+    return this.bookingsService.findAll();
   }
 }
