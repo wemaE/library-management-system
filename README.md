@@ -19,17 +19,30 @@ The backend application and data layer are located inside the `api/` directory:
 
 ```text
 library-management-system/
-├── api/
+├── client/                           # Vite + React frontend
+│   ├── .env.example                  # Frontend environment template (VITE_API_URL=)
+│   ├── src/
+│   │   ├── components/               # Navbar, SearchBar, BookGrid, BookCard, ProtectedRoute
+│   │   ├── context/                  # ReadingListContext (useReducer + localStorage)
+│   │   ├── pages/                    # HomePage, BookDetail, LoginPage, RegisterPage, SpaceBookingPage
+│   │   ├── App.jsx                   # Client routes and ReadingListProvider
+│   │   └── main.jsx                  # React entry point with BrowserRouter
+│   ├── package.json
+│   └── vite.config.js
+├── server/                           # NestJS + Prisma backend
 │   ├── .env.example                  # Environment template with safe DATABASE_URL and JWT placeholders
 │   ├── prisma/
 │   │   ├── migrations/               # Committed PostgreSQL migrations
-│   │   ├── schema.prisma             # Canonical Prisma schema (User, Role, Genre, Book, Review)
+│   │   ├── schema.prisma             # Canonical Prisma schema (User, Role, Genre, Book, Review, Space, Booking, ReadingListItem)
 │   │   └── seed.ts                   # Idempotent database seed script
 │   ├── src/
 │   │   ├── auth/                     # JWT authentication, guards, and RBAC roles decorators
+│   │   ├── bookings/                 # Study space reservation endpoints
 │   │   ├── books/                    # Books controller, service, DTOs (filtering, search, pagination)
 │   │   ├── genres/                   # Genres controller, service, DTOs
 │   │   ├── prisma/                   # Global NestJS module exporting PrismaService
+│   │   ├── reading-list/             # Reading list merge and retrieval endpoints
+│   │   ├── spaces/                   # Study spaces endpoints
 │   │   ├── users/                    # User profile service and controller
 │   │   ├── app.module.ts             # Root application module
 │   │   └── main.ts                   # Application bootstrap entry point with CORS & ValidationPipe
@@ -38,6 +51,8 @@ library-management-system/
 │   └── tsconfig.json
 ├── docs/
 │   └── postman_collection.json       # Comprehensive Postman collection covering all endpoints
+├── postman/
+│   └── library-management-system.postman_collection.json
 └── README.md                         # Architecture, schema decisions, and setup instructions
 ```
 
@@ -160,49 +175,41 @@ erDiagram
 - npm `v10.x` or `v11.x`
 - PostgreSQL instance (local or hosted)
 
-### 2. Installation
-Navigate to the `api` directory and install dependencies:
-```bash
-cd api
-npm install
-```
+### Running the Backend (`/server`)
 
-### 3. Environment Configuration
-Copy `.env.example` to `.env`:
+1. Install dependencies and configure environment variables:
 ```bash
+cd server
+npm install
 cp .env.example .env
 ```
-Update `DATABASE_URL` with your PostgreSQL connection string:
-```env
-DATABASE_URL="postgresql://<USER>:<PASSWORD>@<HOST>:<PORT>/<DATABASE>?schema=public&sslmode=require"
-```
+Update `server/.env` with your PostgreSQL `DATABASE_URL` and `JWT_SECRET`.
 
-### 4. Database Migrations
-Generate Prisma client and apply migrations:
+2. Apply Prisma migrations, generate the client, and seed sample data:
 ```bash
-# Generate Prisma Client
-npm run prisma:generate
-
-# Apply migrations to development / hosted database (non-destructive)
-npm run prisma:migrate:deploy
-```
-
-### 5. Idempotent Database Seeding
-Seed the database with 4 genres, 16 books (ISBN-13 compliant), sample users, and validated reviews:
-```bash
+npx prisma migrate deploy
+npx prisma generate
 npm run prisma:seed
 ```
 
-### 6. Build & Run Application
+3. Start the NestJS server:
 ```bash
-# Build the NestJS application
-npm run build
+npm run dev
+```
 
-# Start production server
-npm run start:prod
+### Running the Frontend (`/client`)
 
-# Or start in watch/development mode
-npm run start:dev
+1. Install dependencies and configure environment variables:
+```bash
+cd client
+npm install
+cp .env.example .env
+```
+Set `VITE_API_URL=http://localhost:3000` in `client/.env`.
+
+2. Start the Vite development server:
+```bash
+npm run dev
 ```
 
 ---
